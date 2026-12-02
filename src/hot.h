@@ -22,7 +22,6 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
 #include "OceanMaya.h"
-#include "shellapi.h"
 
 #ifndef max
 #define max(a,b)            (((a) > (b)) ? (a) : (b))
@@ -332,6 +331,15 @@ public:
 	const TCHAR* Category() { return GetString(IDS_RB_HOTMOD); }
 	const TCHAR* InternalName() { return _T("HotMod"); }
 	HINSTANCE HInstance() { return hInstance; };
+
+	// Creates the Qt rollup of the parameter block (P_AUTO_UI_QT). Defined in hot.cpp.
+	MaxSDK::QMaxParamBlockWidget* CreateQtWidget(
+		ReferenceMaker& owner,
+		IParamBlock2& paramBlock,
+		const MapID paramMapID,
+		MSTR& rollupTitle,
+		int& rollupFlags,
+		int& rollupCategory) override;
 };
 
 static HotClassDesc hotDesc;
@@ -341,11 +349,3 @@ ClassDesc* GetHotModDesc()
 	return &hotDesc;
 }
 
-class HotDlgProc : public ParamMap2UserDlgProc
-{
-public:
-	INT_PTR DlgProc(TimeValue t, IParamMap2* map, HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
-	void DeleteThis() {}
-};
-
-static HotDlgProc theHotProc;

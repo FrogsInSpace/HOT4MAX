@@ -2,11 +2,22 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <ClCompile Include="src\hot.cpp" />
+    <ClCompile Include="src\HotModRollup.cpp" />
+    <ClCompile Include="src\HotAboutDialog.cpp" />
+    <ClCompile Include="src\Generated\moc_HotModRollup.cpp" />
+    <ClCompile Include="src\Generated\moc_HotAboutDialog.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\hot.h" />
     <ClInclude Include="src\paramblock.h" />
     <ClInclude Include="src\resource.h" />
+    <ClInclude Include="src\hotparams.h" />
+    <ClInclude Include="src\HotAboutDialog.h" />
+    <ClInclude Include="src\HotModRollup.h" />
+    <ClInclude Include="src\HotQtResources.h" />
+    <ClInclude Include="src\HotQtUI.h" />
+    <ClInclude Include="src\Generated\ui_HotAboutDialog.h" />
+    <ClInclude Include="src\Generated\ui_HotModRollup.h" />
   </ItemGroup>
   <ItemGroup>
     <Filter Include="res">
@@ -15,10 +26,10 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <Image Include="src\res\twitter.bmp">
+    <Image Include="src\res\hot4max.bmp">
       <Filter>res</Filter>
     </Image>
-    <Image Include="src\res\hot4max.bmp">
+    <Image Include="src\res\GitHub_Lockup_Black.png">
       <Filter>res</Filter>
     </Image>
   </ItemGroup>
@@ -27,5 +38,9 @@
   </ItemGroup>
   <ItemGroup>
     <Text Include="license-fftw.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\HotAboutDialog.ui" />
+    <None Include="src\HotModRollup.ui" />
   </ItemGroup>
 </Project>
