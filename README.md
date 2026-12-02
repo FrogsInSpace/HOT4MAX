@@ -2,9 +2,11 @@
 
 Houdini Ocean Toolkit modifier for Autodesk 3ds Max.
 
-**Original author:** Guillaume Plourde, gplourde@gmail.com
+**Original author:**
+<br>Guillaume Plourde, gplourde@gmail.com
 
-**3ds Max 2022+ compatibility, Qt migration, project consolidation:** Josef 'spacefrog' Wienerroither, spacefrog@frogsinspace.at
+**3ds Max 2022+ compatibility, Qt migration, project consolidation:** 
+<br>Josef 'spacefrog' Wienerroither, spacefrog@frogsinspace.at
 
 ## Changes
 
@@ -20,7 +22,7 @@ Houdini Ocean Toolkit modifier for Autodesk 3ds Max.
 
 ## Build
 
-- The Qt UI is built with the Qt version that ships with the 3ds Max SDK (`maxsdk\Qt\<version>`). The version per 3ds Max release is set in `propertysheets\QtSetup.props`.
+- The Qt SDK version depends on the 3ds Max SDK version (`maxsdk\Qt\<version>`). The version per 3ds Max release is set in `propertysheets\QtSetup.props`.
 - `moc` and `uic` are run from that Qt folder (`propertysheets\QtBuildSteps.props`), the generated files are written to `src\Generated`.
 - The `ADSK_3DSMAX_SDK_20XX` environment variables must point to the `maxsdk` folder of the respective SDK.
 
