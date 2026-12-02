@@ -7,6 +7,14 @@
     <ConfigurationType>DynamicLibrary</ConfigurationType>
   </PropertyGroup>
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Hybrid-Max2027|x64">
+      <Configuration>Hybrid-Max2027</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Hybrid-Max2026|x64">
+      <Configuration>Hybrid-Max2026</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Hybrid-Max2025|x64">
       <Configuration>Hybrid-Max2025</Configuration>
       <Platform>x64</Platform>
@@ -51,13 +59,16 @@
       <Configuration>Release-Max2018</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Release-Max2017|x64">
-      <Configuration>Release-Max2017</Configuration>
-      <Platform>x64</Platform>
-    </ProjectConfiguration>
   </ItemGroup>
+  <PropertyGroup Label="Qt Files">
+    <!-- processed by propertysheets\QtBuildSteps.props (moc and uic), output goes to src\Generated -->
+    <QT_UI_FILES>src\HotModRollup.ui;src\HotAboutDialog.ui</QT_UI_FILES>
+    <QT_H_FILES>src\HotModRollup.h;src\HotAboutDialog.h</QT_H_FILES>
+  </PropertyGroup>
   <ImportGroup Label="PropertySheets">
     <Import Project="$(ProjectDir)propertysheets\MaxSDKSetup.props" />
+    <Import Project="$(ProjectDir)propertysheets\QtSetup.props" />
+    <Import Project="$(ProjectDir)propertysheets\QtBuildSteps.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets">
     <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -75,16 +86,16 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Midl>
     <ClCompile>
-      <AdditionalIncludeDirectories>.\3rdParty;.\3rdParty\include;.\3rdParty\blitz;.\3rdParty\fftw-3.3.10\include;$(MaxSdkInc);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\3rdParty;.\3rdParty\include;.\3rdParty\blitz;.\3rdParty\fftw-3.3.10\include;$(MaxSdkInc);$(QTDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OpenMPSupport>true</OpenMPSupport>
       <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;_USRDLL;HOTOCEAN_MAX_EXPORTS;MAXVERSION=$(MaxSDKRelease);NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <ModuleDefinitionFile>Hot4MAX.def</ModuleDefinitionFile>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\3rdParty\fftw-3.3.10\lib;.\3rdParty\blitz\lib;$(MaxSdkLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>.\3rdParty\fftw-3.3.10\lib;.\3rdParty\blitz\lib;$(MaxSdkLib);$(QTDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ShowProgress>NotSet</ShowProgress>
-      <AdditionalDependencies>fftw3f.lib;blitz.lib;shell32.lib;comctl32.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>fftw3f.lib;blitz.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;$(QTLIBS);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="$(Configuration.Contains('Hybrid')) OR $(Configuration.Contains('Debug'))">
@@ -93,7 +104,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Midl>
     <ClCompile>
-      <AdditionalIncludeDirectories>.\3rdParty;.\3rdParty\include;.\3rdParty\blitz;.\3rdParty\fftw-3.3.10\include;$(MaxSdkInc);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\3rdParty;.\3rdParty\include;.\3rdParty\blitz;.\3rdParty\fftw-3.3.10\include;$(MaxSdkInc);$(QTDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OpenMPSupport>true</OpenMPSupport>
       <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;_USRDLL;HOTOCEAN_MAX_EXPORTS;MAXVERSION=$(MaxSDKRelease);NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -107,9 +118,9 @@
       <StripPrivateSymbols>
       </StripPrivateSymbols>
       <ModuleDefinitionFile>Hot4MAX.def</ModuleDefinitionFile>
-      <AdditionalLibraryDirectories>.\3rdParty\fftw-3.3.10\lib;.\3rdParty\blitz\lib;$(MaxSdkLib);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>.\3rdParty\fftw-3.3.10\lib;.\3rdParty\blitz\lib;$(MaxSdkLib);$(QTDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ShowProgress>NotSet</ShowProgress>
-      <AdditionalDependencies>fftw3f.lib;blitz.lib;shell32.lib;comctl32.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>fftw3f.lib;blitz.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;$(QTLIBS);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <!-- clear RunMUIRCT postbuild event -->
@@ -127,18 +138,34 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="src\hot.cpp" />
+    <ClCompile Include="src\HotModRollup.cpp" />
+    <ClCompile Include="src\HotAboutDialog.cpp" />
+    <ClCompile Include="src\Generated\moc_HotModRollup.cpp" />
+    <ClCompile Include="src\Generated\moc_HotAboutDialog.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\hot.h" />
+    <ClInclude Include="src\hotparams.h" />
+    <ClInclude Include="src\HotAboutDialog.h" />
+    <ClInclude Include="src\HotModRollup.h" />
+    <ClInclude Include="src\HotQtResources.h" />
+    <ClInclude Include="src\HotQtUI.h" />
+    <ClInclude Include="src\version.h" />
     <ClInclude Include="src\paramblock.h" />
     <ClInclude Include="src\resource.h" />
+    <ClInclude Include="src\Generated\ui_HotAboutDialog.h" />
+    <ClInclude Include="src\Generated\ui_HotModRollup.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="src\HotAboutDialog.ui" />
+    <None Include="src\HotModRollup.ui" />
   </ItemGroup>
   <ItemGroup>
     <ResoceCompile Include="src\hot.rc" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="src\res\GitHub_Lockup_Black.png" />
     <Image Include="src\res\hot4max.bmp" />
-    <Image Include="src\res\twitter.bmp" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="src\hot.rc" />

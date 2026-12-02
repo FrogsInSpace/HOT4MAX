@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets" />
+  <!-- The Qt version of each 3ds Max release. The matching Qt build ships with the 3ds Max SDK (maxsdk\Qt\<version>) -->
+  <PropertyGroup Label="QT Variables">
+    <QTVER Condition="$(MaxSDKRelease)=='2018'">5.6.2</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2019'">5.6.3</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2020'">5.11.2</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2021'">5.12.5</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2022'">5.15.1</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2023'">5.15.1</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2024'">5.15.1</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2025'">6.5.3</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2026'">6.5.3</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2027'">6.8.3</QTVER>
+    <QTVER Condition="$(MaxSDKRelease)=='2028'">6.8.3</QTVER>
+  </PropertyGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties Condition="$(MaxSDKRelease) &lt; '2025'" Qt5Version_x0020_x64="$(QTVER)" />
+      <UserProperties Condition="$(MaxSDKRelease) &gt; '2024'" Qt6Version_x0020_x64="$(QTVER)" />
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup Label="QT Libs">
+    <QTLIBS>Qt5Core.lib;Qt5Gui.lib;MaxQtBridge.lib;Qt5Widgets.lib</QTLIBS>
+    <QTLIBS Condition="$(MaxSDKRelease) &gt; '2024'">Qt6Core.lib;Qt6Gui.lib;MaxQtBridge.lib;Qt6Widgets.lib</QTLIBS>
+  </PropertyGroup>
+  <PropertyGroup Label="QT Dir">
+    <!-- depends on the Qt folder in the 3ds Max SDK path -->
+    <QTDIR>$(MaxSDKPath)\Qt\$(QTVER)</QTDIR>
+  </PropertyGroup>
+</Project>

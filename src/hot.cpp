@@ -24,6 +24,7 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 #include "hot.h"
 #include "paramblock.h"
 #include "MeshDLib.h"
+#include "HotQtUI.h"
 
 HINSTANCE hInstance;
 
@@ -43,77 +44,28 @@ FPInterfaceDesc* IHoudiniOcean::GetDesc()
   return &hot_interface;
 }
 
-static INT_PTR CALLBACK AboutDlgProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
+// The rollup and the About dialog are Qt widgets (HotModRollup.cpp, HotAboutDialog.cpp).
+MaxSDK::QMaxParamBlockWidget* HotClassDesc::CreateQtWidget(
+  ReferenceMaker& /*owner*/,
+  IParamBlock2& paramBlock,
+  const MapID /*paramMapID*/,
+  MSTR& rollupTitle,
+  int& /*rollupFlags*/,
+  int& /*rollupCategory*/)
 {
-  switch (msg)
-  {
-  case WM_INITDIALOG:
-    CenterWindow(hWnd, GetParent(hWnd));
-    break;
+  if (paramBlock.ID() != hot_params)
+    return nullptr;
 
-  case WM_COMMAND:
-    switch (LOWORD(wParam))
-    {
-    case IDOK:
-      EndDialog(hWnd, 1);
-      break;
-
-    case IDC_STATIC_PICTURE:
-      ShellExecuteW(hWnd, L"open", L"https://twitter.com/Hot4MAX", NULL, NULL, SW_SHOW);
-      break;
-    }
-    break;
-
-  case WM_NOTIFY:
-    switch (((NMHDR*)lParam)->code)
-    {
-
-    case NM_CLICK:
-
-    case NM_RETURN:
-    {
-      NMLINK* pNMLink = (NMLINK*)lParam;
-      LITEM item = pNMLink->item;
-
-      ShellExecuteW(hWnd, L"open", item.szUrl, NULL, NULL, SW_SHOW);
-      EndDialog(hWnd, 1);
-      break;
-    }
-    }
-    break;
-
-  default:
-    return FALSE;
-  }
-  return FALSE;
+  rollupTitle = GetString(IDS_RB_PARAMETERS);
+  return CreateHotRollupWidget(paramBlock);
 }
+
 IObjParam* HotMod::ip = NULL;
 MoveModBoxCMode* HotMod::moveMode = NULL;
 RotateModBoxCMode* HotMod::rotMode = NULL;
 UScaleModBoxCMode* HotMod::uscaleMode = NULL;
 NUScaleModBoxCMode* HotMod::nuscaleMode = NULL;
 SquashModBoxCMode* HotMod::squashMode = NULL;
-
-INT_PTR HotDlgProc::DlgProc(TimeValue t, IParamMap2* map, HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam)
-{
-  switch (msg)
-  {
-  case WM_COMMAND:
-    switch (LOWORD(wParam))
-    {
-    case IDC_STATIC_PICTURE:
-      ShellExecuteW(hWnd, L"open", L"https://twitter.com/Hot4MAX", NULL, NULL, SW_SHOW);
-      break;
-
-    case IDC_ABOUT:
-      DialogBox(hInstance, MAKEINTRESOURCE(IDD_ABOUT), hWnd, AboutDlgProc);
-
-      break;
-    }
-    break;
-  }
-  return FALSE;
-}
 
 HotMod::HotMod()
 {
@@ -224,8 +176,22 @@ RefResult HotMod::NotifyRefChanged(const Interval& changeInt, RefTargetHandle hT
       ParamID changing_param = pblock2->LastNotifyParamID();
       hot_param_blk.InvalidateUI(changing_param);
 
-      if (changing_param != 10 && changing_param != 3 && changing_param != 5)
+      // The ocean only has to be rebuilt, if a parameter changes that is used to create it (or its context). The other parameters are
+      // either applied in ocean->update() (time, wave height, choppiness) or only used when evaluating the deformation (scale, interpolation, foam).
+      switch (changing_param)
+      {
+      case hot_time:
+      case hot_waveheight:
+      case hot_choppiness:
+      case hot_scale:
+      case hot_interpolation:
+      case hot_dofoam:
+      case hot_foamscale:
+        break;
+      default:
         _ocean_needs_rebuild = true;
+        break;
+      }
     }
   }
   return REF_SUCCEED;
@@ -441,8 +407,7 @@ void HotMod::ModifyObject(TimeValue t, ModContext& mc, ObjectState* os, INode* n
     PRV_dampReflections != dampReflections ||
     PRV_windAlign != windAlign ||
     PRV_oceanDepth != oceanDepth ||
-    PRV_time != time ||
-    PRV_scale != scale)
+    PRV_time != time)
   {
     _ocean->update(time, *_ocean_context, true, do_chop, do_normals, do_jacobian, _ocean_scale * waveHeigth, choppiness);
     updateNeeded = false;

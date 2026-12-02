@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Runs the moc and uic of the Qt build shipped with the 3ds Max SDK, Qt VS Tools are not needed.
+       The project defines QT_UI_FILES (.ui forms) and QT_H_FILES (headers with Q_OBJECT) as ';' separated lists,
+       relative to the project directory. Output goes to src\Generated, the generated files are part of the project. -->
+  <PropertyGroup Label="UserMacros">
+    <QtBinDir>$(QTDIR)\bin</QtBinDir>
+    <GeneratedDir>$(ProjectDir)src\Generated</GeneratedDir>
+  </PropertyGroup>
+  <Target Name="CheckQtFiles" BeforeTargets="BeforeBuild">
+    <MakeDir Directories="$(GeneratedDir)" />
+    <Error Text="QT_UI_FILES is not set. Define it in the project (e.g. src\MyDialog.ui;src\MySecondDialog.ui)." Condition="'$(QT_UI_FILES)' == ''" />
+    <Error Text="QT_H_FILES is not set. Define it in the project (e.g. src\MyDialog.h;src\MyClass.h)." Condition="'$(QT_H_FILES)' == ''" />
+    <Error Text="Qt folder '$(QTDIR)' not found. Check the ADSK_3DSMAX_SDK_$(MaxSDKRelease) environment variable and the Qt version for this release in QtSetup.props." Condition="!Exists('$(QTDIR)\bin\moc.exe')" />
+  </Target>
+  <ItemGroup>
+    <QtUiFiles Include="$(QT_UI_FILES.Split(';'))" />
+    <QtHFiles Include="$(QT_H_FILES.Split(';'))" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- moc for the headers with Q_OBJECT -->
+    <CustomBuild Include="@(QtHFiles)">
+      <Message>Moc'ing %(Identity)...</Message>
+      <AdditionalInputs>$(QTDIR)\bin\moc.exe;%(FullPath)</AdditionalInputs>
+      <Outputs>$(GeneratedDir)\moc_%(Filename).cpp</Outputs>
+      <Command>"$(QTDIR)\bin\moc.exe" "%(FullPath)" -o "$(GeneratedDir)\moc_%(Filename).cpp"</Command>
+    </CustomBuild>
+    <!-- uic for the .ui forms -->
+    <CustomBuild Include="@(QtUiFiles)">
+      <Message>Uic'ing %(Identity)...</Message>
+      <AdditionalInputs>$(QTDIR)\bin\uic.exe;%(FullPath)</AdditionalInputs>
+      <Outputs>$(GeneratedDir)\ui_%(Filename).h</Outputs>
+      <Command>"$(QTDIR)\bin\uic.exe" -o "$(GeneratedDir)\ui_%(Filename).h" "%(FullPath)"</Command>
+    </CustomBuild>
+  </ItemGroup>
+</Project>
