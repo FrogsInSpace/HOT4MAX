@@ -63,7 +63,7 @@ TCHAR* GetString(int id)
 	static TCHAR buf[256];
 
 	if (hInstance)
-		return LoadString(hInstance, id, buf, sizeof(buf)) ? buf : NULL;
+		return LoadString(hInstance, id, buf, _countof(buf)) ? buf : NULL;
 
 	return NULL;
 }
@@ -76,9 +76,9 @@ public:
 
 	BEGIN_FUNCTION_MAP
 		FN_1(hot_getpointjminus, TYPE_FLOAT, fnGetPointJminus, TYPE_POINT2);
-	VFN_1(hot_savejminusmap, fnSaveJminusMap, TYPE_STRING);
-	VFN_1(hot_saveheightmap, fnSaveHeightMap, TYPE_STRING);
-	FN_1(hot_getpointeminus, TYPE_POINT3, fnGetPointEminus, TYPE_POINT2);
+    VFN_1(hot_savejminusmap, fnSaveJminusMap, TYPE_STRING);
+	  VFN_1(hot_saveheightmap, fnSaveHeightMap, TYPE_STRING);
+	  FN_1(hot_getpointeminus, TYPE_POINT3, fnGetPointEminus, TYPE_POINT2);
 	END_FUNCTION_MAP
 
 	FPInterfaceDesc* GetDesc();

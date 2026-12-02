@@ -3,6 +3,7 @@
 #include "HotQtUI.h"
 #include "HotQtResources.h"
 #include "hotparams.h"
+#include "version.h"
 #include "resource.h"
 
 #include <iparamb2.h>
@@ -17,6 +18,8 @@
 HotModRollup::HotModRollup(IParamBlock2& paramBlock) : MaxSDK::QMaxParamBlockWidget(), ui(new Ui::HotModRollup())
 {
 	ui->setupUi(this);
+
+	ui->versionLabel->setText(QStringLiteral("Version: ") + QStringLiteral(HOT4MAX_VERSION_TEXT));
 
 	// The GitHub logo is embedded in hot.rc as a custom resource of type PNG
 	_githubPixmap = HotLoadPixmap(IDB_PNG1, L"PNG");
