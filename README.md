@@ -6,6 +6,7 @@ Josef 'spacefrog' Wienerroither, spacefrog@chello.at
 
 
 Changes
+  3ds Max 2017 is no longer supported
   Visualstudio project restructure 
 	3ds Max 2025 SDK compatibility
 	3ds Max 2023 and 3ds Max 2024 builds added

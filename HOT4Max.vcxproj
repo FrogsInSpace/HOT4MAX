@@ -7,6 +7,14 @@
     <ConfigurationType>DynamicLibrary</ConfigurationType>
   </PropertyGroup>
   <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Hybrid-Max2027|x64">
+      <Configuration>Hybrid-Max2027</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Hybrid-Max2026|x64">
+      <Configuration>Hybrid-Max2026</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
     <ProjectConfiguration Include="Hybrid-Max2025|x64">
       <Configuration>Hybrid-Max2025</Configuration>
       <Platform>x64</Platform>
@@ -49,10 +57,6 @@
     </ProjectConfiguration>
     <ProjectConfiguration Include="Release-Max2018|x64">
       <Configuration>Release-Max2018</Configuration>
-      <Platform>x64</Platform>
-    </ProjectConfiguration>
-    <ProjectConfiguration Include="Release-Max2017|x64">
-      <Configuration>Release-Max2017</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
   </ItemGroup>
