@@ -69,21 +69,20 @@
 
 // external packages used ...
 
-// The "fastest fft in the west" (http://www.fftw.org/)
+// The "fastest fft in the west" (https://www.fftw.org/)
 #include "fftw3.h"
 
 // We would like to use locks to try and make the vex functions
 // re-entrant, though I haven't managed to get it working that well at the
 // moment. So, instead I just try to guard against threading
 // problems. Note: the fftw code is explicitly *not* re-entrant when
-// calculationg plans, and blitz does'nt have win32 support for its
-// multithreading at the moment. (http://sourceforge.net/projects/loki-lib/)
+// calculationg plans. (http://sourceforge.net/projects/loki-lib/)
 //#include <loki/Threads.h>
 
-// we use blitz for n-dimensional arrays (http://www.oonumerics.org/blitz/)
-#include <blitz/array.h>
+// 1D and 2D arrays (replacing the Blitz++ arrays of the original), src\Grid.h
+#include "Grid.h"
 
-// includes a nice reentrant gaussian random number generator (http://www.openexr.com)/
+// includes a nice reentrant gaussian random number generator ( https://www.openexr.com/ )
 #include "ImathRandom.h"
 
 namespace drw
@@ -91,9 +90,9 @@ namespace drw
     // our types ...
     typedef float                       my_float;
     typedef std::complex<my_float>      complex_f;
-    typedef blitz::Array<my_float,1>    vector_f;
-    typedef blitz::Array<my_float,2>    matrix_f;
-    typedef blitz::Array<complex_f,2>   matrix_c;
+    typedef Grid1D<my_float>            vector_f;
+    typedef Grid2D<my_float>            matrix_f;
+    typedef Grid2D<complex_f>           matrix_c;
 
     // useful functions
     static void print_stats(char* msg,const matrix_f& mat);
@@ -678,7 +677,13 @@ namespace drw
                                      conj(_h0_minus(i,j)) * exp(complex_f(0,-omega(_k(i,j))*t));
                 }
             }
-            r._fft_iny = scale * r._htilda;
+            for (int i = 0 ; i  < _M ; ++i)
+            {
+                for (int j  = 0 ; j  <= _N / 2 ; ++j)
+                {
+                    r._fft_iny(i,j) = scale * r._htilda(i,j);
+                }
+            }
 
 
 
@@ -744,7 +749,7 @@ namespace drw
                             }
                         }
                         fftwf_execute(r._Jxx_plan);
-                        r._Jxx += 1.0;
+                        for (my_float& v : r._Jxx) v += 1.0f;
                     }
                 } // section 4
 
@@ -762,7 +767,7 @@ namespace drw
                             }
                         }
                         fftwf_execute(r._Jzz_plan);
-                        r._Jzz += 1.0;
+                        for (my_float& v : r._Jzz) v += 1.0f;
                    
                     }
                 } // section 5
@@ -811,7 +816,7 @@ namespace drw
                 } 
                 fftwf_execute(r._N_z_plan);
 
-                r._N_y = 1.0f/scale;// todo: fix this waste of memory
+                r._N_y.fill(1.0f/scale);// todo: fix this waste of memory
 
             }
         }
@@ -912,7 +917,11 @@ namespace drw
     void 
     print_stats(char* msg,const matrix_f& mat)
     {
-        std::cout << msg << " min = " << blitz::min(mat)<< " max = " << blitz::max(mat) << std::endl;
+        if (mat.size() == 0)
+            return;
+
+        const std::pair<const my_float*, const my_float*> mm = std::minmax_element(mat.begin(), mat.end());
+        std::cout << msg << " min = " << *mm.first << " max = " << *mm.second << std::endl;
     }
 
 

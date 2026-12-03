@@ -1,0 +1,11 @@
+prefix=F:\Projects\3dsMax_Plugins_WIP\Hot4Max\HOT4MAX\3rdparty\fftw
+exec_prefix=F:\Projects\3dsMax_Plugins_WIP\Hot4Max\HOT4MAX\3rdparty\fftw
+libdir=F:\Projects\3dsMax_Plugins_WIP\Hot4Max\HOT4MAX\3rdparty\fftw/lib
+includedir=F:\Projects\3dsMax_Plugins_WIP\Hot4Max\HOT4MAX\3rdparty\fftw/include
+
+Name: FFTW
+Description: fast Fourier transform library
+Version: 3.3.10
+Libs: -L${libdir} -lfftw3f 
+Libs.private: -lm
+Cflags: -I${includedir}

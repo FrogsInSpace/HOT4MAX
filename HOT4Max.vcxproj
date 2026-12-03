@@ -86,16 +86,16 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Midl>
     <ClCompile>
-      <AdditionalIncludeDirectories>.\3rdParty;.\3rdParty\include;.\3rdParty\blitz;.\3rdParty\fftw-3.3.10\include;$(MaxSdkInc);$(QTDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\src;.\3rdParty;.\3rdParty\include;.\3rdParty\fftw\include;$(MaxSdkInc);$(QTDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OpenMPSupport>true</OpenMPSupport>
       <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;_USRDLL;HOTOCEAN_MAX_EXPORTS;MAXVERSION=$(MaxSDKRelease);NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
     <Link>
       <ModuleDefinitionFile>Hot4MAX.def</ModuleDefinitionFile>
       <GenerateDebugInformation>false</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>.\3rdParty\fftw-3.3.10\lib;.\3rdParty\blitz\lib;$(MaxSdkLib);$(QTDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>.\3rdParty\fftw\lib;$(MaxSdkLib);$(QTDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ShowProgress>NotSet</ShowProgress>
-      <AdditionalDependencies>fftw3f.lib;blitz.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;$(QTLIBS);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>fftw3f.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;$(QTLIBS);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="$(Configuration.Contains('Hybrid')) OR $(Configuration.Contains('Debug'))">
@@ -104,7 +104,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
     </Midl>
     <ClCompile>
-      <AdditionalIncludeDirectories>.\3rdParty;.\3rdParty\include;.\3rdParty\blitz;.\3rdParty\fftw-3.3.10\include;$(MaxSdkInc);$(QTDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\src;.\3rdParty;.\3rdParty\include;.\3rdParty\fftw\include;$(MaxSdkInc);$(QTDIR)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <OpenMPSupport>true</OpenMPSupport>
       <PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;_USRDLL;HOTOCEAN_MAX_EXPORTS;MAXVERSION=$(MaxSDKRelease);NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
@@ -118,9 +118,9 @@
       <StripPrivateSymbols>
       </StripPrivateSymbols>
       <ModuleDefinitionFile>Hot4MAX.def</ModuleDefinitionFile>
-      <AdditionalLibraryDirectories>.\3rdParty\fftw-3.3.10\lib;.\3rdParty\blitz\lib;$(MaxSdkLib);$(QTDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>.\3rdParty\fftw\lib;$(MaxSdkLib);$(QTDIR)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ShowProgress>NotSet</ShowProgress>
-      <AdditionalDependencies>fftw3f.lib;blitz.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;$(QTLIBS);%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>fftw3f.lib;assetmanagement.lib;bmm.lib;mnmath.lib;paramblk2.lib;core.lib;geom.lib;gfx.lib;maxutil.lib;mesh.lib;poly.lib;$(QTLIBS);%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <!-- clear RunMUIRCT postbuild event -->
@@ -132,7 +132,7 @@
   </ItemDefinitionGroup>
   <ItemDefinitionGroup>
     <PostBuildEvent>
-      <Command>xcopy /q /y &gt;nul "$(ProjectDir)license-fftw.txt" "$(ProjectDir)$(OutDir)"
+      <Command>xcopy /q /y &gt;nul "$(ProjectDir)3rdParty\fftw\license-fftw.txt" "$(ProjectDir)$(OutDir)"
 %(Command)</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
@@ -144,6 +144,7 @@
     <ClCompile Include="src\Generated\moc_HotAboutDialog.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="src\Grid.h" />
     <ClInclude Include="src\hot.h" />
     <ClInclude Include="src\hotparams.h" />
     <ClInclude Include="src\HotAboutDialog.h" />
