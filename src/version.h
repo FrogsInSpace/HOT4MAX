@@ -3,4 +3,4 @@
 #pragma once
 
 // Text shown in the version label of the rollup
-#define HOT4MAX_VERSION_TEXT "2026.12.02.0"
+#define HOT4MAX_VERSION_TEXT "2026.12.02"
