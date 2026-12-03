@@ -10,7 +10,9 @@ Houdini Ocean Toolkit modifier for Autodesk 3ds Max.
 
 ## Changes
 
-- Version bumped to 2026.12.02.0
+- Version bumped to 2026.12.03
+- Removed Blitz dependency ( added small replacement implementation)
+- Bumps FFTW from 3.3.10 -> 3.3.11
 - UI converted from Win32 to Qt (rollup and About dialog), requires 3ds Max 2018 or later
 - 3ds Max 2017 support is dropped
 - Project restructure
